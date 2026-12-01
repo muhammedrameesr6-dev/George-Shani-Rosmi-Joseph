@@ -1,5 +1,6 @@
 (function () {
   const RSVP_WHATSAPP_NUMBER = '916282968813';
+  const CFG = window.INVITE_CONFIG || {};
 
   const WISH_BATCHES = [
     [
@@ -168,15 +169,15 @@
       const icsLines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//George & Rosmi Engagement//EN',
+        'PRODID:-//George & Rosmi Invitation//EN',
         'BEGIN:VEVENT',
-        'UID:george-rosmi-engagement-20270110@engagement-invite',
+        'UID:' + (CFG.icsUid || 'george-rosmi-engagement-20270110@invite'),
         'DTSTAMP:20261125T100000Z',
-        'DTSTART:20270110T050000Z',
-        'DTEND:20270110T080000Z',
-        'SUMMARY:Engagement of George & Rosmi',
-        "LOCATION:St. Joseph's Church, Thottuva, Kerala",
-        "DESCRIPTION:Engagement of George & Rosmi at 10:30 AM at St. Joseph's Church\\, Thottuva\\, Kerala.",
+        'DTSTART:' + (CFG.icsStart || '20270110T050000Z'),
+        'DTEND:' + (CFG.icsEnd || '20270110T080000Z'),
+        'SUMMARY:' + (CFG.icsSummary || 'Engagement of George & Rosmi'),
+        'LOCATION:' + (CFG.icsLocation || "St. Joseph's Church, Thottuva, Kerala"),
+        'DESCRIPTION:' + (CFG.icsDescription || "Engagement of George & Rosmi at 10:30 AM at St. Joseph's Church\\, Thottuva\\, Kerala."),
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -185,7 +186,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'george-rosmi-engagement.ics';
+      a.download = CFG.icsFilename || 'george-rosmi-engagement.ics';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -259,7 +260,7 @@
 
   function buildRsvpWhatsAppUrl(name, choice, count, message) {
     const lines = [
-      'Engagement RSVP & Wishes - George & Rosmi',
+      CFG.rsvpHeader || 'Engagement & Wedding RSVP & Wishes - George & Rosmi',
       '',
       'Name: ' + name
     ];
@@ -357,7 +358,7 @@
   const cdMinutesEl = document.getElementById('cd-minutes');
   const cdSecondsEl = document.getElementById('cd-seconds');
   const cdSubtitleEl = document.getElementById('countdown-subtitle');
-  const weddingTargetMs = new Date('2027-01-10T10:30:00+05:30').getTime();
+  const weddingTargetMs = new Date(CFG.countdownTarget || '2027-01-10T10:30:00+05:30').getTime();
 
   function pad2(n) {
     return String(n).padStart(2, '0');
@@ -372,7 +373,7 @@
       cdMinutesEl.textContent = '00';
       cdSecondsEl.textContent = '00';
       if (cdSubtitleEl) {
-        cdSubtitleEl.innerHTML = '<span dir="auto">Today is our engagement day!</span>';
+        cdSubtitleEl.innerHTML = '<span dir="auto">' + (CFG.countdownDoneText || 'Today is our celebration day!') + '</span>';
       }
       return;
     }
