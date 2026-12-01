@@ -106,7 +106,7 @@
       sealFxEl.appendChild(ring);
 
       // Particle burst
-      const colors = ['#ffdfaf', '#ffefd6', '#c39a5e', '#1b4a86'];
+      const colors = ['#ffdfaf', '#ffefd6', '#c39a5e', '#8c223c'];
       for (let i = 0; i < 12; i++) {
         const angle = (Math.PI * 2 * i) / 12;
         const dist = 45 + (i % 3) * 18;
@@ -168,15 +168,15 @@
       const icsLines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//George & Rosmi Wedding//EN',
+        'PRODID:-//George & Rosmi Engagement//EN',
         'BEGIN:VEVENT',
-        'UID:george-rosmi-wedding-20270112@wedding-invite',
+        'UID:george-rosmi-engagement-20270110@engagement-invite',
         'DTSTAMP:20261125T100000Z',
-        'DTSTART:20270112T050000Z',
-        'DTEND:20270112T080000Z',
-        'SUMMARY:Wedding of George Shani & Rosmi Joseph',
-        "LOCATION:St. Mary's Catholic Church, Ayyampuzha, Angamaly, Kerala",
-        "DESCRIPTION:Wedding of George Shani & Rosmi Joseph at 10:30 AM at St. Mary's Catholic Church\\, Ayyampuzha\\, Angamaly\\, Kerala.",
+        'DTSTART:20270110T050000Z',
+        'DTEND:20270110T080000Z',
+        'SUMMARY:Engagement of George & Rosmi',
+        "LOCATION:St. Joseph's Church, Thottuva, Kerala",
+        "DESCRIPTION:Engagement of George & Rosmi at 10:30 AM at St. Joseph's Church\\, Thottuva\\, Kerala.",
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -185,7 +185,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'george-rosmi-wedding.ics';
+      a.download = 'george-rosmi-engagement.ics';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -207,7 +207,7 @@
       labelEl.style.color = '#fff1f2';
     } else {
       labelEl.style.borderColor = 'rgba(255, 223, 175, 0.45)';
-      labelEl.style.backgroundColor = 'rgba(15, 47, 87, 0.45)';
+      labelEl.style.backgroundColor = 'rgba(92, 16, 35, 0.45)';
       labelEl.style.color = '#ffefd6';
     }
   }
@@ -259,7 +259,7 @@
 
   function buildRsvpWhatsAppUrl(name, choice, count, message) {
     const lines = [
-      'Wedding RSVP & Wishes - George Shani & Rosmi Joseph',
+      'Engagement RSVP & Wishes - George & Rosmi',
       '',
       'Name: ' + name
     ];
@@ -351,13 +351,13 @@
     if (e.target === wishesModal) closeWishesModal();
   });
 
-  // --- Live Wedding Countdown (Jan 12, 2027 10:30 AM IST) ---
+  // --- Live Engagement Countdown (Jan 10, 2027 10:30 AM IST) ---
   const cdDaysEl = document.getElementById('cd-days');
   const cdHoursEl = document.getElementById('cd-hours');
   const cdMinutesEl = document.getElementById('cd-minutes');
   const cdSecondsEl = document.getElementById('cd-seconds');
   const cdSubtitleEl = document.getElementById('countdown-subtitle');
-  const weddingTargetMs = new Date('2027-01-12T10:30:00+05:30').getTime();
+  const weddingTargetMs = new Date('2027-01-10T10:30:00+05:30').getTime();
 
   function pad2(n) {
     return String(n).padStart(2, '0');
@@ -372,7 +372,7 @@
       cdMinutesEl.textContent = '00';
       cdSecondsEl.textContent = '00';
       if (cdSubtitleEl) {
-        cdSubtitleEl.innerHTML = '<span dir="auto">Today is our wedding day!</span>';
+        cdSubtitleEl.innerHTML = '<span dir="auto">Today is our engagement day!</span>';
       }
       return;
     }
