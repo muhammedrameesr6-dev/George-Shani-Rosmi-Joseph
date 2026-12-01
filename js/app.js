@@ -1,5 +1,5 @@
 (function () {
-  const RSVP_WHATSAPP_NUMBER = '916238629637';
+  const RSVP_WHATSAPP_NUMBER = '916282968813';
 
   const WISH_BATCHES = [
     [
